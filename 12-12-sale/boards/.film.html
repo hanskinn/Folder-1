@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #141311;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="16.4"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="hook-01"
+        class="clip scene-host"
+        data-composition-id="hook-01"
+        data-composition-src="compositions/01-hook.html"
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="tomorrow-02"
+        class="clip scene-host"
+        data-composition-id="tomorrow-02"
+        data-composition-src="compositions/02-tomorrow.html"
+        data-start="3.2"
+        data-duration="2.4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="catch-03"
+        class="clip scene-host"
+        data-composition-id="catch-03"
+        data-composition-src="compositions/03-catch.html"
+        data-start="5.6"
+        data-duration="2.4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="window-04"
+        class="clip scene-host"
+        data-composition-id="window-04"
+        data-composition-src="compositions/04-window.html"
+        data-start="8.0"
+        data-duration="2.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="code-05"
+        class="clip scene-host"
+        data-composition-id="code-05"
+        data-composition-src="compositions/05-code.html"
+        data-start="10.6"
+        data-duration="2.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="end-06"
+        class="clip scene-host"
+        data-composition-id="end-06"
+        data-composition-src="compositions/06-end.html"
+        data-start="13.4"
+        data-duration="3.0"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

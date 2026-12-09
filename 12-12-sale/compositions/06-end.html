@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #141311;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      overflow: hidden;
+    }
+    #end-logo {
+      width: 420px;
+      height: auto;
+    }
+    #end-recap {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 54px;
+      letter-spacing: 0.01em;
+      color: #f7f3ee;
+      text-align: center;
+      text-shadow: 2px 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    #end-recap .accent {
+      color: #d8b26b;
+    }
+  </style>
+  <div id="root" data-composition-id="end-06" data-width="1080" data-height="1920">
+    <img
+      id="end-logo"
+      class="clip"
+      data-start="0"
+      data-duration="3.0"
+      src="../assets/logo/frwd-logo.png"
+      alt="FRWD"
+    />
+    <div id="end-recap" class="clip" data-start="0.7" data-duration="2.3">
+      <span class="accent">12.12 SALE</span> &middot; SITEWIDE15
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#end-logo",
+      { scale: 0.82, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" },
+      0,
+    );
+    tl.fromTo(
+      "#end-recap",
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" },
+      0.7,
+    );
+    window.__timelines["end-06"] = tl;
+  </script>
+</template>

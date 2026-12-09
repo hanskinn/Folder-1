@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #141311;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      overflow: hidden;
+    }
+    #code-tag {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 42px;
+      letter-spacing: 0.08em;
+      color: #f7f3ee;
+      text-align: center;
+    }
+    #code-pill {
+      background: transparent;
+      color: #d8b26b;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 92px;
+      letter-spacing: 0.02em;
+      padding: 30px 68px;
+      border-radius: 48px;
+      border: 3px dashed #f7f3ee;
+      text-align: center;
+      text-shadow: 2px 6px 18px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+  <div id="root" data-composition-id="code-05" data-width="1080" data-height="1920">
+    <div id="code-tag" class="clip" data-start="0" data-duration="2.8">
+      USE THIS CODE AT CHECKOUT
+    </div>
+    <div id="code-pill" class="clip" data-start="0.12" data-duration="2.68">SITEWIDE15</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#code-tag",
+      { y: -30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" },
+      0,
+    );
+    tl.fromTo(
+      "#code-pill",
+      { scale: 0.85, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.35, ease: "power4.out" },
+      0.12,
+    );
+    tl.to("#code-tag", { opacity: 0, duration: 0.22, ease: "power2.in" }, 2.58);
+    tl.to("#code-pill", { scale: 1.06, opacity: 0, duration: 0.22, ease: "power2.in" }, 2.58);
+    window.__timelines["code-05"] = tl;
+  </script>
+</template>

@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #141311;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      overflow: hidden;
+    }
+    #tomorrow-tag {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 46px;
+      letter-spacing: 0.1em;
+      color: #f7f3ee;
+      text-align: center;
+      border: 1.5px solid rgba(247, 243, 238, 0.7);
+      border-radius: 999px;
+      padding: 18px 44px;
+    }
+    #tomorrow-hero {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 142px;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: #d8b26b;
+      text-align: center;
+      text-shadow: 2px 6px 18px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+  <div id="root" data-composition-id="tomorrow-02" data-width="1080" data-height="1920">
+    <div id="tomorrow-tag" class="clip" data-start="0" data-duration="2.4">SALE STARTS</div>
+    <div id="tomorrow-hero" class="clip" data-start="0.12" data-duration="2.28">TOMORROW</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#tomorrow-tag",
+      { y: -30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" },
+      0,
+    );
+    tl.fromTo(
+      "#tomorrow-hero",
+      { scale: 0.85, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.35, ease: "power4.out" },
+      0.12,
+    );
+    tl.to("#tomorrow-tag", { opacity: 0, duration: 0.22, ease: "power2.in" }, 2.18);
+    tl.to("#tomorrow-hero", { scale: 1.06, opacity: 0, duration: 0.22, ease: "power2.in" }, 2.18);
+    window.__timelines["tomorrow-02"] = tl;
+  </script>
+</template>
